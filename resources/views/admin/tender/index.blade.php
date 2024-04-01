@@ -28,7 +28,6 @@
                                         <th>Name</th>
                                         <th>Gov Price</th>
                                         <th>Shedeul Price</th>
-                                        <th>Method</th>
                                         <th>Start Date</th>
                                         <th>End Date</th>
                                         <th>Created At</th>
@@ -41,14 +40,15 @@
                                         <tr>
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $tender->tender_id }}</td>
-                                            <td>{{ $tender->name }}</td>
 
+                                            <td> <a
+                                                    href="{{ route('admin.tender.showParticipants', $tender->id) }}">{{ Str::limit($tender->name, 20) }}</a>
+                                            </td>
                                             <td>{{ $tender->govment_price }}</td>
                                             <td>{{ $tender->shedeul_price }}</td>
-                                            <td>{{ $tender->method }}</td>
                                             <td>{{ $tender->start_date }}</td>
                                             <td>{{ $tender->end_date }}</td>
-                                            <td>{{ $tender->created_at }}</td>
+                                            <td>{{ $tender->created_at->format('d-M-Y') }}</td>
                                             <td>
                                                 @if ($tender->status == 1)
                                                     <span class="badge bg-success">Active</span>
